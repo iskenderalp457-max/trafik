@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>İBB CepTrafik Açılıyor...</title>
+    <script>
+        function openApp() {
+            var ua = navigator.userAgent.toLowerCase();
+            var isAndroid = ua.indexOf("android") > -1;
+            var isiPhone = /iphone|ipad|ipod/.test(ua);
+            
+            // Eğer sayfa görünmez olursa (uygulama açıldı demektir), zamanlayıcıyı iptal et
+            var timer = setTimeout(function() {
+                if (isAndroid) {
+                    window.location.href = "https://play.google.com/store/apps/details?id=tr.gov.ibb.ibbceptrafik";
+                } else if (isiPhone) {
+                    window.location.href = "https://apps.apple.com/tr/app/ibb-ceptrafik/id487589397";
+                }
+            }, 2500);
+
+            document.addEventListener("visibilitychange", function() {
+                if (document.hidden) {
+                    clearTimeout(timer);
+                }
+            });
+
+            if (isAndroid) {
+                // Intent yapısını biraz daha modernize ettik
+                window.location.href = "intent://#Intent;scheme=ibbceptrafik;package=tr.gov.ibb.ibbceptrafik;end";
+            } else if (isiPhone) {
+                window.location.href = "ibbceptrafik://";
+            } else {
+                window.location.href = "https://www.ibb.istanbul";
+            }
+        }
+    </script>
+</head>
+<body onload="openApp()" style="text-align:center; padding-top:50px; font-family:sans-serif;">
+    <p>İBB CepTrafik uygulamasına yönlendiriliyorsunuz...</p>
+</body>
+</html>
